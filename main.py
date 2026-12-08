@@ -5,20 +5,22 @@ the output directory. The gate allows at most 280 characters, so
 the formula is telegraphic: labelled H/C/R/T/S segments carry the
 hook lock, caption system, retention beat map, tool chain and
 series rule, with the example Short's testnet beats folded into
-the retention timestamps. The text is fixed, so every run
-produces byte-identical output.
+the retention timestamps. The hook line keeps the slept-overnight
+premise and the first re-hook is spelled out so the second can
+stay abbreviated. The text is fixed, so every run produces
+byte-identical output.
 """
 
 import os
 
 ENTRY_PARTS = [
-    "H0-2s alarm06:00+wallet up;'AI farmed night-1 fail';",
+    "H0-2 alarm06:00+wallet up;'My AI farmed overnight-1 fail';",
     "loop:fail+$;",
-    "C word-by-word Montserrat64 mid;$/time yellow=proof;",
-    "R2-8 02:00 claim;8-14 03:30 swap RH-cost;",
+    "C per-word Montserrat mid;$/time yellow=proof;",
+    "R2-8 02:00 claim;8-14 03:30 swap rehook-cost;",
     "14-20 05:00 stake;20-25 RH-fail;25-30 $now+tmrwQ->alarm;",
     "T Kling1080x1920,11Labs1.05x,CapCut,cut2s;",
-    "S locks fixed,swap fail",
+    "S locks set,swap fail",
 ]
 
 ENTRY = "".join(ENTRY_PARTS)
@@ -27,14 +29,19 @@ MAX_CHARACTERS = 280
 
 REQUIRED_FRAGMENTS = [
     "alarm06:00+wallet up",
+    "'My AI farmed overnight-1 fail'",
     "loop:fail+$",
-    "yellow=proof",
+    "per-word Montserrat mid",
+    "$/time yellow=proof",
     "02:00 claim",
-    "03:30 swap",
+    "03:30 swap rehook-cost",
     "05:00 stake",
+    "RH-fail",
     "$now+tmrwQ->alarm",
     "Kling1080x1920",
     "11Labs1.05x",
+    "CapCut,cut2s",
+    "S locks set,swap fail",
 ]
 
 
